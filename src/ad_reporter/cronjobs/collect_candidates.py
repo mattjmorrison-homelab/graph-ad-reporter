@@ -16,15 +16,13 @@ WINDOW_SECONDS = 180
 _FORWARDED_STATUSES = ("FORWARDED", "CACHE", "CACHE_STALE")
 
 _UNRESOLVED_REPORTS_QUERY = """
-{ ad { unresolved { id timestamp candidateDomains } } }
+{ unresolvedReports { id timestamp candidateDomains } }
 """
 
 _RECORD_CANDIDATE_DOMAINS_MUTATION = """
 mutation($id: ID!, $domains: [String!]!) {
-  ad {
-    recordCandidateDomains(id: $id, domains: $domains) {
-      id
-    }
+  recordCandidateDomains(id: $id, domains: $domains) {
+    id
   }
 }
 """
@@ -48,8 +46,8 @@ def _candidate_domains(pihole_queries: list[dict], report_epoch: float) -> list[
 
 
 def main() -> None:
-    reports = graphql(BACKEND_URL, _UNRESOLVED_REPORTS_QUERY)["data"]["ad"][
-        "unresolved"
+    reports = graphql(BACKEND_URL, _UNRESOLVED_REPORTS_QUERY)["data"][
+        "unresolvedReports"
     ]
 
     if not reports:

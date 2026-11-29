@@ -2,10 +2,8 @@ import requests
 
 _RESOLVE_REPORT_MUTATION = """
 mutation($id: ID!, $note: String!) {
-  ad {
-    resolve(id: $id, resolutionNote: $note) {
-      id
-    }
+  resolveReport(id: $id, resolutionNote: $note) {
+    id
   }
 }
 """
