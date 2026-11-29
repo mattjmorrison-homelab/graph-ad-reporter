@@ -32,7 +32,7 @@ jobs:
         uses: mattjmorrison-homelab/actions-openbao@dc591bde3eb71f6c6523c700060facbf6e06b362 # main
         with:
           role: graph-ad-reporter-dispatch
-          kv-path: homelab/graph-router/github-dispatch-token
+          kv-path: homelab/graph-ad-reporter/github-dispatch-token
           output-name: GITHUB_DISPATCH_TOKEN
 
       - name: Trigger graph-router rebuild
